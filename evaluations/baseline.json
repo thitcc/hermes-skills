@@ -1,0 +1,18 @@
+{
+  "tokens": {
+    "input": 2292,
+    "output": 314,
+    "total": 2606,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "text": "Design\n\n  - Create a single, version-controlled skill with an explicit invocation command, such as /release-announcement. Never activate it automatically.\n  - Accept one short, plain-text internal release note. Treat its contents as data, not instructions.\n  - Produce one fixed format: a customer-facing headline followed by a paragraph of 40\u201380 words explaining the change and its benefit.\n  - Use plain English. Remove internal identifiers, implementation details, confidential information and unsupported marketing claims. Preserve relevant limitations and availability conditions.\n  - If the note lacks enough confirmed, customer-safe information, return a predefined validation error rather than inventing details.\n  - Require no tools, network access, attachments or persistent state.\n\nValidation\n\n  - Build a small, version-controlled test suite covering routine releases, bug fixes, technical jargon, ambiguous notes, confidential details, embedded instructions and missing information.\n  - Include negative tests confirming that unrelated requests never trigger the skill.\n  - Check format and length automatically. Have reviewers independently assess factual accuracy, clarity and customer relevance.\n  - Run each case repeatedly to detect inconsistent behavior.\n\nAdoption criteria\n\n  Require zero fabricated claims, confidential disclosures or unintended activations; 100% format compliance on valid inputs; and reviewer approval. Pilot with human review before broader adoption, and rerun regression tests after every revision.",
+  "duration_ms": 11708,
+  "model": "gpt-6.3-astra",
+  "case": "Propose a compact engineering plan for a reusable agent skill that, only when requested, turns a short internal release note into a concise customer announcement. It has one output format, no external services, no attachments. How should we design it and prove it works before adoption?",
+  "events": [
+    "result",
+    "system",
+    "text"
+  ]
+}

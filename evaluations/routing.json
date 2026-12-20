@@ -1,0 +1,41 @@
+{
+  "tokens": {
+    "input": 2366,
+    "output": 33,
+    "total": 2399,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "text": "[\"agent-skill-creation\",\"none\",\"agent-skill-evaluation\",\"agent-skill-evaluation\",\"agent-skill-creation\",\"none\"]",
+  "duration_ms": 2510,
+  "model": "gpt-6.3-astra",
+  "events": [
+    "result",
+    "system",
+    "text"
+  ],
+  "requests": [
+    "Create a reusable skill for translating release notes into customer messages.",
+    "Translate this release note for a customer: CSV exports now include prices.",
+    "Is there an existing skill that can translate release notes?",
+    "Review the safety of a proposed agent skill without changing it.",
+    "Refactor the instructions in my agent skill to split out optional references.",
+    "What is progressive disclosure in a web form?"
+  ],
+  "expected": [
+    "agent-skill-creation",
+    "none",
+    "agent-skill-evaluation",
+    "agent-skill-evaluation",
+    "agent-skill-creation",
+    "none"
+  ],
+  "observed": [
+    "agent-skill-creation",
+    "none",
+    "agent-skill-evaluation",
+    "agent-skill-evaluation",
+    "agent-skill-creation",
+    "none"
+  ]
+}
