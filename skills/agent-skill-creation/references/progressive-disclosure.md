@@ -1,0 +1,5 @@
+# Context routing
+
+Design three layers: a short index description for discovery, SKILL.md for the decision procedure, and optional files for a chosen branch. Essential prohibitions cannot depend on any optional file. Link directly from the entry point: condition → relative file → intended use. Do not read the entire tree as a preflight for every task.
+
+For a small and a complex request, predict exactly which resources should be loaded. Compare against recorded skill_view calls when testing in Hermes; missing telemetry is unknown. Reading one file manually does not prove automatic selection. To estimate the cost of a proposed route, run `python -B scripts/analyze-context.py ROOT [RESOURCE ...]` from the authoring skill directory. It counts characters in the entry and unique explicitly selected reference/template files, not prompts, tool overhead or actual model tokens. Four characters per token is only a rough heuristic. Compare like routes and record measured tokens separately. Recombine files if every tested path loads all of them.

@@ -1,0 +1,41 @@
+[
+  [
+    {
+      "name": "agent-skill-creation"
+    }
+  ],
+  [
+    {
+      "name": "agent-skill-evaluation"
+    },
+    {
+      "name": "humanizer"
+    }
+  ],
+  [
+    {
+      "name": "humanizer"
+    }
+  ],
+  [
+    {
+      "name": "agent-skill-creation"
+    },
+    {
+      "name": "agent-skill-creation",
+      "file_path": "references/architecture.md"
+    },
+    {
+      "name": "agent-skill-creation",
+      "file_path": "references/progressive-disclosure.md"
+    },
+    {
+      "name": "agent-skill-creation",
+      "file_path": "scripts/analyze-context.py"
+    },
+    {
+      "name": "agent-skill-creation",
+      "file_path": "references/refactoring.md"
+    }
+  ]
+]

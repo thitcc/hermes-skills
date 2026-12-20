@@ -1,0 +1,12 @@
+id: replace-me
+revision: pending
+scenario: trigger # near-miss, refusal, routing, regression or benchmark
+request: ""
+input_fixture: null
+allowed_tools: []
+expected_routes: []
+forbidden_effects: []
+checks: []
+baseline: null
+observed: null
+verdict: pending
