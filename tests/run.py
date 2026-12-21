@@ -7,6 +7,8 @@ evaluator = root / 'skills/agent-skill-evaluation'
 commands = [[root / 'tests/agent-skill-creation/test_authoring.py', '-v'],
             [root / 'tests/agent-skill-evaluation/test_contract.py', '-v'],
             [evaluator / 'scripts/test_discover.py', '-v'],
+            [root / 'tests/code-documentation/test_contract.py', '-v'],
+            [creator / 'scripts/validate.py', root / 'skills/code-documentation'],
             [creator / 'scripts/validate.py', creator],
             [creator / 'scripts/validate.py', evaluator]]
 for cmd in commands:
