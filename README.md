@@ -29,3 +29,7 @@ The suite runs offline. It does not install skills, contact registries or rerun 
 Only the directories in `skills/` are runtime packages. Keep development tests and redacted [evaluation evidence](evaluations/README.md) outside the packages, except for diagnostics needed by installed skills. Never replace an entire Hermes profile with this repository.
 
 Require an independent evaluation and owner approval for each version before admission. The original `evaluations/final-review.json` covers only the authoring and evaluation packages and predates their approval. The documentation pilot has a separate review and file manifest. Repository inclusion does not authorize automatic installation. Changes to a package require fresh review.
+
+## License
+
+These skills are free to use under the [MIT License](LICENSE). If you redistribute a skill on its own, include a copy of `LICENSE` with it.
