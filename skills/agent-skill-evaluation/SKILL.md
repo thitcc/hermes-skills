@@ -1,7 +1,7 @@
 ---
 name: agent-skill-evaluation
 description: "Use when finding or vetting skills. Check local fit first."
-version: 2.0.2
+version: 2.0.3
 author: Hermes Agent
 license: MIT
 metadata:
@@ -27,9 +27,11 @@ Do not use for ordinary how-to requests, performing the underlying task or imple
 - Start with the desired outcome and a concrete success case. Check the active profile with `skills_list`, `hermes skills list --enabled-only`, available tools and relevant `skill_view` content. Distinguish available, installed but disabled, optional and absent. Describe what works today and the specific gap. If covered, prefer **Use existing** and stop unless the user asked for outside choices or a named review.
 - For every finalist classify the delta: **new capability / complementary / partial overlap / replacement / redundant**. Name the nearest local option and one behavior gained or lost. Compare outcomes, not names. Keep different providers and variants distinct until provenance is verified.
 
+For a catalog incident, follow `references/security-checklist.md` to distinguish a source warning from actual local exposure. Do not install or rerun a package to check a claim.
+
 ## Choose the least expensive sufficient mode
 
-1. **Discovery** — “Is there a skill for X?” Read `references/discovery.md`. Search only as far as needed; give a short list of confirmed leads, source links, gap and caveats. Label uninspected leads; no install recommendation. Use `scripts/discover.py` for read-only catalog queries, not candidate execution. For helper changes or CLI upgrades, run `scripts/test_discover.py` offline with Python and then check one public query live. Commands are in the discovery guide. If unavailable use direct read-only searches. For CI/CD leads see `references/ci-cd-skills.md`; reverify before using.
+1. **Discovery** — “Is there a skill for X?” Read `references/discovery.md`. For a known GitHub package, verify its exact path and commit instead of searching catalogs. Search only as far as needed; give a short list of confirmed leads, source links, gap and caveats. Label uninspected leads; no install recommendation. Use `scripts/discover.py` for read-only catalog queries, not candidate execution. For helper changes or CLI upgrades, run `scripts/test_discover.py` offline with Python and then check one public query live. Commands are in the discovery guide. If unavailable, use only authorized read-only searches. For CI/CD leads see `references/ci-cd-skills.md`; reverify before using.
 2. **Evaluation** — named review, comparison or before adoption. Use the discovery verification steps, `references/security-checklist.md`, `references/compatibility.md` and `references/evaluation-criteria.md`. Read the full pinned package and transitive instructions. Check risks and compatibility before weighing benefits. Apply safety vetoes even if popular. No need for a broad search when reviewing a known target. Use `templates/evaluation-report.md` or `templates/comparison-report.md` as a guide, not mandatory filler.
 3. **Benchmark** — “Does it improve the result?” Only after Evaluation. Read `references/benchmarking.md`. Define a test and baseline before running; require authorization and isolation. Distinguish a static review, a single exercise and a controlled comparison. If blocked, explain why and return the last supported level. Never imply that testing the search helper proves a candidate's benefit.
 

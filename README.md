@@ -6,7 +6,7 @@ Three independent community skills for Hermes. Choose the one you need and insta
 
 | GitHub identifier | Use it to | Files and review |
 | --- | --- | --- |
-| `thitcc/hermes-skills/skills/agent-skill-evaluation` | Check local capabilities and compare candidates before installing anything. | [Files](skills/agent-skill-evaluation/) · [Review 2.0.2](evaluations/agent-skill-evaluation/2.0.2.md) |
+| `thitcc/hermes-skills/skills/agent-skill-evaluation` | Check local capabilities and compare candidates before installing anything. | [Files](skills/agent-skill-evaluation/) · [Review 2.0.3](evaluations/agent-skill-evaluation/2.0.3.md) |
 | `thitcc/hermes-skills/skills/agent-skill-creation` | Create or refactor a skill, starting with a failing example. | [Files](skills/agent-skill-creation/) · [Review 1.0.0](evaluations/agent-skill-creation/1.0.0.md) |
 | `thitcc/hermes-skills/skills/code-documentation` | **Manual pilot.** Check a source contract on request or when project rules require it. | [Files](skills/code-documentation/) · [Limitations 0.3.1](evaluations/code-documentation/0.3.1.md) |
 
@@ -31,14 +31,13 @@ hermes skills install thitcc/hermes-skills/skills/agent-skill-evaluation
 
 Find the skill’s `metadata.source_revision` in `skills/.hub/lock.json` under your Hermes profile. Open that commit on GitHub and compare the installed file paths and SHA-256 hashes with the matching manifest:
 
-- Creation and evaluation: `reviewed_files` in the [original review](evaluations/final-review.json), with paths relative to the repository root.
+- Creation: `reviewed_files` under `skills/agent-skill-creation/` in the [original review](evaluations/final-review.json).
+- Evaluation: [2.0.3 manifest](evaluations/agent-skill-evaluation/2.0.3.json), with paths relative to the skill directory.
 - Documentation: [pilot manifest](evaluations/code-documentation/0.3.1.json), with paths relative to the skill directory.
 
 If the revision is missing or the files differ, stop and verify the source. [Report unexpected differences privately](SECURITY.md).
 
 </details>
-
-**Note for 2.0.2:** Skip the skills.sh example in the evaluation skill’s discovery guide. Hermes no longer searches skills.sh or ClawHub. The [review](evaluations/agent-skill-evaluation/2.0.2.md) covers two scan findings: a search subprocess and a rule against requiring `sudo`.
 
 ### Try a local evaluation
 
@@ -99,7 +98,7 @@ The suite runs offline. It does not install skills, contact registries or rerun 
 
 Only the directories in `skills/` are runtime packages. Keep development tests and redacted [evaluation evidence](evaluations/README.md) outside the packages, except for diagnostics needed by installed skills. Never replace an entire Hermes profile with this repository.
 
-Require an independent evaluation and owner approval for each version before admission. The original `evaluations/final-review.json` covers only the authoring and evaluation packages and predates their approval. The documentation pilot has a separate review and file manifest. Repository inclusion does not authorize automatic installation. Changes to a package require fresh review.
+Require an independent evaluation and owner approval for each version before admission. The [original review](evaluations/final-review.json) covers creation 1.0.0 and evaluation 2.0.2. See the [evidence index](evaluations/README.md) for the current manifests. Repository inclusion does not authorize automatic installation. Changes to a package require fresh review.
 
 ## License
 

@@ -12,13 +12,22 @@ class Discovery(unittest.TestCase):
     def test_search_only_and_bounds(self):
         import contextlib, io
         self.assertTrue(hasattr(d, 'parse'), 'Need a read-only CLI')
-        args = d.parse(['plan interview', '--source', 'skills-sh'])
+        args = d.parse(['plan interview', '--source', 'github'])
         self.assertEqual(d.command(args.queries[0], args.source[0], args.limit),
-            ['hermes', 'skills', 'search', 'plan interview', '--source', 'skills-sh', '--limit', '5', '--json'])
-        self.assertEqual(d.parse(['plan']).source, ['official', 'all'])
+            ['hermes', 'skills', 'search', 'plan interview', '--source', 'github', '--limit', '5', '--json'])
+        self.assertEqual(d.parse(['plan']).source, ['official', 'github'])
+        self.assertEqual(d.parse(['plan', '--source', 'all']).source, ['all'])
         for argv in [['https://example.org'], [' '], ['a\nb'], ['--','--help'], ['x','--limit','0'], ['x','--limit','21'], ['x','--source','install'], ['x']*7]:
             with self.subTest(argv=argv), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 d.parse(argv)
+
+    def test_reject_retired_sources_before_search(self):
+        import contextlib, io
+        for source in ('skills-sh', 'skills.sh', 'clawhub'):
+            with self.subTest(source=source), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as exc:
+                    d.parse(['demo', '--source', source])
+                self.assertEqual(exc.exception.code, 2)
 
     def test_same_slug_across_publishers(self):
         def search(*args):
@@ -44,13 +53,13 @@ class Discovery(unittest.TestCase):
         self.assertTrue(hasattr(d, 'collect'), 'Missing catalog aggregator')
         def search(q, source, limit):
             return [dict(identifier='official/dev/demo', name='demo', source='official'),
-                    dict(identifier='skills-sh/acme/project/demo', name='demo', source='skills.sh')]
-        result = d.collect(['demo', 'deMo', 'review'], ['official', 'skills-sh'], 5, search)
+                    dict(identifier='acme/project/skills/demo', name='demo', source='github')]
+        result = d.collect(['demo', 'deMo', 'review'], ['official', 'github'], 5, search)
         self.assertEqual(len(result['items']), 2)
         self.assertEqual(result['items'][0]['identifier'], 'official/dev/demo')
-        self.assertEqual(result['items'][1]['source'], 'skills.sh')
+        self.assertEqual(result['items'][1]['source'], 'github')
         self.assertEqual(len(result['items'][1]['hits']), 4)
-        self.assertEqual(result['items'][1]['hits'][-1], ['review', 'skills-sh'])
+        self.assertEqual(result['items'][1]['hits'][-1], ['review', 'github'])
 
 
 if __name__ == '__main__':
