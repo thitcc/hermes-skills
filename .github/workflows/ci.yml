@@ -1,0 +1,71 @@
+name: Offline checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [skills, go]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: matrix.suite == 'skills'
+        with:
+          python-version: '3.11'
+      - name: Install the test dependency
+        if: matrix.suite == 'skills'
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --no-deps -r tests/requirements-ci.txt
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: matrix.suite == 'go'
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - name: Run without network access
+        shell: bash
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          scratch=$(mktemp -d "$RUNNER_TEMP/offline.XXXXXXXX")
+          # Only namespace setup needs root. Drop privileges before executing tests.
+          sudo -n /usr/bin/unshare --net -- /usr/bin/setpriv \
+            --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs \
+            /usr/bin/env -i HOME="$scratch" TMPDIR="$scratch" PATH="$PATH" LANG=C.UTF-8 \
+            /bin/bash -euo pipefail -s -- "$SUITE" <<'CHECKS'
+          active=$(/usr/sbin/ip -o link show up)
+          [[ $EUID != 0 && -z "$active" ]]
+          case "$1" in
+            skills) python -B tests/run.py ;;
+            go)
+              export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOWORK=off
+              cd examples/project-knowledge
+              unformatted=$(gofmt -l .)
+              if [[ -n "$unformatted" ]]; then
+                printf 'Run gofmt on:\n%s\n' "$unformatted"
+                exit 1
+              fi
+              go test -count=1 ./...
+              go vet ./...
+              ;;
+            *) exit 1 ;;
+          esac
+          CHECKS

@@ -92,7 +92,11 @@ Use Python 3.11 or newer with PyYAML installed. Run from the repository root:
 python -B tests/run.py
 ```
 
-The suite runs offline. It does not install skills, contact registries or rerun model experiments. Live discovery requires Hermes and authorization to share public search terms with external catalogs. Use the authoring helpers only with trusted drafts in a private workspace.
+The suite checks each package against its review manifest before running helper tests and validators. It also checks local README links. Matching hashes confirm consistency, not approval: review any change to a package and its manifest together.
+
+For the Go example, run `go test -count=1 ./...` and `go vet ./...` from `examples/project-knowledge/`. Check formatting with `gofmt -l .` (expect no output).
+
+GitHub Actions downloads the tools and PyYAML during setup, then runs the Python and Go checks without network access. The checks do not install skills, contact registries or rerun model experiments. Live discovery requires Hermes and permission to share public search terms. Use the authoring helpers only with trusted drafts in a private workspace.
 
 ## Review policy
 
