@@ -1,0 +1,13 @@
+{
+  "SKILL.md": "9fbdadad6489817a52c82ba0217fe95a1ff923a9c61431f73473c8c2b31c2333",
+  "references/benchmarking.md": "16a19e1524cfc41c74f2ff9caad2412d6703d3474a609d85aca93f26f783b8c0",
+  "references/ci-cd-skills.md": "3f1c0f8e08a08abcdc8fa8a6561419a8ae3be1f4d608f77bd9b2678dbf52e718",
+  "references/compatibility.md": "5318978e048c4aff51875ef0c14ab5933d34ae014c8c35bc69082a2752325c5d",
+  "references/discovery.md": "05e1aa8a3614755994bbd1316332389bb27039ca30089bdb5a85310fb6cf0385",
+  "references/evaluation-criteria.md": "cec2e35760bc8a6cb6573669bb7001071bd59c1736e94875ec9b988cd9fed1d7",
+  "references/security-checklist.md": "184b6dbb0545c5ac3d3a55793f5ed71a2fbc6d0f195773239d5d73ec7df363be",
+  "scripts/discover.py": "71e9c5455b213741195fa588263cb43cfcda70de4ba90d4abf9d1c15bce4f52f",
+  "scripts/test_discover.py": "0057a5b8374a7a678fe2b92d64f9dd48ea740446110d7827d4b51ceeafc1e858",
+  "templates/comparison-report.md": "a48439e06665877e4613f5ba42058f2e46ea54dc4ec4a2bae3a80d140c5ce7a6",
+  "templates/evaluation-report.md": "f8ca1920007cb83c80c57900e1ca168e1f7e968a930f72a0e4c2e35da71be44e"
+}

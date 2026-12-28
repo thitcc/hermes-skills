@@ -1,5 +1,7 @@
 # Evidence
 
+[Skill evaluation 2.0.3](agent-skill-evaluation/2.0.3.md): search compatibility, independent review and [file digests](agent-skill-evaluation/2.0.3.json).
+
 [Source documentation pilot](code-documentation/0.3.1.md): separate scope, limitations and [file digests](code-documentation/0.3.1.json). The checks for this pilot do not rerun model inference.
 
 ## Original authoring and evaluation review

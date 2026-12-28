@@ -9,7 +9,7 @@ import subprocess
 def parse(argv=None):
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument('queries', nargs='+', help='1–6 short public keywords/phrases, not URLs')
-    p.add_argument('--source', action='append', choices=('official', 'all', 'skills-sh', 'github'))
+    p.add_argument('--source', action='append', choices=('official', 'github', 'all'))
     p.add_argument('--limit', type=int, default=5, help='1–20 per search')
     a = p.parse_args(argv)
     if len(a.queries) > 6 or not 1 <= a.limit <= 20:
@@ -18,7 +18,7 @@ def parse(argv=None):
         if (not q.strip() or len(q) > 96 or not q.isprintable() or
                 q.strip().startswith('-') or ':' in q or '/' in q or '\\' in q):
             p.error('Only short public search terms are accepted')
-    a.source = a.source or ['official', 'all']
+    a.source = a.source or ['official', 'github']
     return a
 
 
