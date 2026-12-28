@@ -1,6 +1,4 @@
 from pathlib import Path
-import hashlib
-import json
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -8,14 +6,6 @@ PACKAGE = ROOT / 'skills' / 'code-documentation'
 
 
 class SourceDocumentation(unittest.TestCase):
-    def test_reviewed_files(self):
-        manifest = ROOT / 'evaluations/code-documentation/0.3.1.json'
-        self.assertTrue(manifest.is_file(), 'missing public pilot manifest')
-        expected = json.loads(manifest.read_text(encoding='utf-8'))
-        actual = {p.relative_to(PACKAGE).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                  for p in PACKAGE.rglob('*') if p.is_file()}
-        self.assertEqual(actual, expected)
-
     def test_shared_decision(self):
         example = ROOT / 'examples' / 'project-knowledge'
         note = 'docs/decisions/return-window.md'

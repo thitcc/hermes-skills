@@ -1,10 +1,12 @@
 from pathlib import Path
-import subprocess,sys
+import subprocess
+import sys
 
 root = Path(__file__).resolve().parents[1]
 creator = root / 'skills/agent-skill-creation'
 evaluator = root / 'skills/agent-skill-evaluation'
-commands = [[root / 'tests/agent-skill-creation/test_authoring.py', '-v'],
+commands = [[root / 'tests/test_packages.py', '-v'],
+            [root / 'tests/agent-skill-creation/test_authoring.py', '-v'],
             [root / 'tests/agent-skill-evaluation/test_contract.py', '-v'],
             [evaluator / 'scripts/test_discover.py', '-v'],
             [root / 'tests/code-documentation/test_contract.py', '-v'],
